@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MCN: Placenta Previa – Adele Pillitteri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #b91c1c; border-radius: 8px; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .nav-btn.active { background-color: #fee2e2; color: #991b1b; border-right: 4px solid #dc2626; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { previa: { light: '#fee2e2', DEFAULT: '#dc2626', dark: '#991b1b' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-previa-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-placenta-wafer mr-2"></i> Placenta Previa</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-all duration-300 shrink-0 border-r border-slate-200 overflow-y-auto">
+        <div class="p-6 bg-gradient-to-br from-previa-dark to-previa text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-placenta-wafer text-previa-light mr-2"></i> Placenta Previa</h1>
+            <p class="text-sm text-slate-300 mt-1">Adele Pillitteri · Maternal‑Child Nursing</p>
+        </div>
+        <div class="flex-1 py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 1. Overview & Types</button></li>
+                <li><button onclick="showSection('risk')" id="btn-risk" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-chart-line w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 2. Risk Factors & Pathophysiology</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 3. Clinical Manifestations & Diagnosis</button></li>
+                <li><button onclick="showSection('management')" id="btn-management" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 4. Medical & Nursing Management</button></li>
+                <li><button onclick="showSection('complications')" id="btn-complications" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-exclamation-triangle w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 5. Complications & Patient Teaching</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 6. Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-previa mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-previa"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-previa-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5"><i class="fa-solid fa-placenta-wafer text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-previa-light mb-6"><i class="fa-solid fa-hand-holding-heart text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase">Maternal‑Child Nursing · Adele Pillitteri</h3>
+                        <h1 class="text-4xl md:text-6xl font-black leading-tight drop-shadow-md">Placenta Previa</h1>
+                        <p class="text-lg max-w-2xl mx-auto mt-6 text-slate-200">Abnormal implantation of the placenta in the lower uterine segment, covering or adjacent to the cervical os. A leading cause of painless third‑trimester bleeding. Master types, risk factors, management, and nursing care.</p>
+                        <button onclick="unlockFirstSection()" class="mt-10 bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-12 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Begin Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 1: Overview & Types -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-previa pb-3"><i class="fa-solid fa-book-open text-previa mr-4"></i> Overview & Types of Placenta Previa</h2>
+                    <div class="bg-previa-light/20 border-l-4 border-previa p-4 rounded-r mb-6">Placenta previa is implantation of the placenta in the lower uterine segment, near or over the internal cervical os. It occurs in ~0.5% of pregnancies and is a major cause of antepartum hemorrhage.</div>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-previa">🔹 Types (by degree of coverage)</strong><br>• <strong class="reveal-text">Complete (total) previa</strong> – placenta completely covers the internal os.<br>• <strong class="reveal-text">Partial previa</strong> – placenta partially covers the os.<br>• <strong class="reveal-text">Marginal (low‑lying)</strong> – placenta edge approaches but does not cover the os (within 2 cm of internal os).</div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-previa">📊 Classification importance</strong><br>Complete previa almost always requires cesarean delivery. Marginal previa may allow vaginal delivery if the placenta is >2 cm from os. Transvaginal ultrasound is the gold standard for diagnosis.</div>
+                    </div>
+                    <div class="mt-3 p-2 bg-amber-50 rounded-lg">⚠️ <strong>Key teaching point:</strong> Painless, bright red vaginal bleeding in the second or third trimester is the hallmark of placenta previa. <span class="reveal-text">Do not perform digital vaginal exam</span> if previa is suspected — can cause massive hemorrhage.</div>
+                    <button onclick="openQuiz('overview')" class="mt-8 w-full bg-previa text-white font-black py-4 rounded-xl shadow-md hover:bg-previa-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 2: Risk Factors & Pathophysiology -->
+            <section id="risk" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-previa pb-3"><i class="fa-solid fa-chart-line text-previa mr-4"></i> Risk Factors & Pathophysiology</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-previa">👩 Risk Factors</strong><br>• Advanced maternal age (>35)<br>• Multiparity (≥5 births)<br>• Previous placenta previa or cesarean section<br>• Prior uterine surgery (curettage, myomectomy)<br>• Smoking, cocaine use<br>• Multiple gestation<br>• Male fetus (slightly increased risk)</div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-previa">🔬 Pathophysiology</strong><br>Placenta attaches to lower uterine segment instead of the fundus. As the lower segment stretches and thins in the third trimester, placental villi detach → bleeding at the placental edge. Because the lower uterine segment has less ability to contract, hemorrhage can be severe.</div>
+                    </div>
+                    <div class="mt-3 p-2 bg-red-50 rounded-lg">⚠️ <strong>Recurrence risk:</strong> Women with one prior placenta previa have a 2–5% recurrence rate; with two or more prior cesarean sections, risk of placenta accreta spectrum is significant.</div>
+                    <button onclick="openQuiz('risk')" class="mt-8 w-full bg-previa text-white font-black py-4 rounded-xl shadow-md hover:bg-previa-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 3: Clinical Manifestations & Diagnosis -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-previa pb-3"><i class="fa-solid fa-stethoscope text-previa mr-4"></i> Clinical Manifestations & Diagnosis</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Cardinal sign:</strong> Painless, bright red vaginal bleeding in the second or third trimester (usually after 28 weeks).</li>
+                        <li><strong>Bleeding characteristics:</strong> Sudden, may be profuse, stops spontaneously, then recurs. Amount cannot predict severity.</li>
+                        <li><strong>Associated findings:</strong> Fetal malpresentation (breech or transverse lie) due to placenta occupying lower segment. Uterus is non‑tender and soft.</li>
+                        <li><strong>Diagnosis:</strong> Transvaginal ultrasound (gold standard) – confirms placental location, measures distance from internal os. Transabdominal ultrasound may be used initially.</li>
+                        <li><strong>Important:</strong> <span class="reveal-text">NO digital vaginal examination</span> if previa is suspected – can provoke catastrophic hemorrhage. Only gentle speculum exam to confirm bleeding source may be done in controlled setting.</li>
+                    </ul>
+                    <div class="bg-blue-50 p-2 rounded-lg mt-2 text-sm">📌 <strong>Differential diagnosis:</strong> Placental abruption (painful, dark bleeding), vasa previa (fetal bleeding), cervical lesions, labor (bloody show).</div>
+                    <button onclick="openQuiz('clinical')" class="mt-8 w-full bg-previa text-white font-black py-4 rounded-xl shadow-md hover:bg-previa-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 4: Medical & Nursing Management -->
+            <section id="management" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-previa pb-3"><i class="fa-solid fa-hand-holding-medical text-previa mr-4"></i> Medical & Nursing Management</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Goal:</strong> Prolong pregnancy to ≥36–37 weeks, prevent hemorrhage, and deliver safely.</li>
+                        <li><strong>Expectant management (stable, preterm):</strong> Hospitalization or strict home bed rest (pelvic rest – no intercourse, no vaginal exams), monitor bleeding, fetal surveillance (NST, BPP), corticosteroids for fetal lung maturity if <34 weeks.</li>
+                        <li><strong>Active management (heavy bleeding, >36 weeks, fetal distress):</strong> Immediate delivery by cesarean section (complete and partial previa).</li>
+                        <li><strong>Nursing interventions:</strong> Assess bleeding (pad count, vital signs), obtain IV access (large bore), type and crossmatch blood, monitor fetal heart rate, prepare for emergency cesarean.</li>
+                        <li><strong>Patient education:</strong> Signs of bleeding, activity restrictions, when to call provider, avoid straining, report contractions.</li>
+                    </ul>
+                    <div class="bg-green-50 p-2 rounded-lg mt-2 text-sm">✅ <strong>Nursing priority:</strong> Early recognition of hemorrhage, never perform vaginal exam, lateral positioning to improve placental perfusion.</div>
+                    <button onclick="openQuiz('management')" class="mt-8 w-full bg-previa text-white font-black py-4 rounded-xl shadow-md hover:bg-previa-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 5: Complications & Patient Education -->
+            <section id="complications" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-previa pb-3"><i class="fa-solid fa-exclamation-triangle text-previa mr-4"></i> Complications & Patient Education</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-previa">👩 Maternal complications</strong><br>• Hemorrhage (antepartum, intrapartum, postpartum)<br>• Placenta accreta spectrum (increased with prior cesarean)<br>• Preterm birth<br>• Blood transfusion, shock, hysterectomy</div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-previa">👶 Fetal/neonatal complications</strong><br>• Prematurity (iatrogenic or spontaneous)<br>• Intrauterine growth restriction (IUGR)<br>• Malpresentation → birth trauma<br>• Neonatal anemia from maternal blood loss</div>
+                    </div>
+                    <ul class="list-disc pl-6 mt-3 space-y-1">
+                        <li><strong>Discharge teaching for expectant management:</strong> Pelvic rest (no intercourse, douching, tampons), avoid heavy lifting, report any vaginal bleeding or contractions, keep emergency contact, have blood type card.</li>
+                        <li><strong>Postpartum care:</strong> Monitor for hemorrhage, anemia, infection; provide emotional support; discuss future pregnancy risks.</li>
+                    </ul>
+                    <button onclick="openQuiz('complications')" class="mt-8 w-full bg-previa text-white font-black py-4 rounded-xl shadow-md hover:bg-previa-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 6: Mnemonics -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-previa pb-3"><i class="fa-solid fa-brain text-previa mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border">
+                        <table class="w-full text-left text-sm md:text-base"><thead class="bg-previa-dark text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                        <tbody><tr><td class="p-3 font-semibold">Types of previa (order of severity)</span></td><td class="font-black">C P M</span></td><td class="reveal-text">Complete, Partial, Marginal (low‑lying)</span></td>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Risk factors</span></td><td class="font-black">A M P C S</span></td><td class="reveal-text">Advanced age, Multiparity, Previous previa/cesarean, Curettage, Smoking</span></td>
+                        <tr><td class="p-3 font-semibold">Classic presentation</span></td><td class="font-black">P B</span></td><td class="reveal-text">Painless Bright red bleeding (third trimester)</span></td>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Diagnostic imaging</span></td><td class="font-black">TVUS</span></td><td class="reveal-text">Transvaginal ultrasound (gold standard)</span></td>
+                        <tr><td class="p-3 font-semibold">Nursing DO NOT</span></td><td class="font-black">N V E</span><td><td class="reveal-text">No Vaginal Exam</span></td>
+                        </tbody>
+                    </table>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Quiz Section -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final 50‑Item Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8">Covers all 5 sections. 75% required to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-previa-dark text-white font-black py-4 rounded-xl shadow-md hover:bg-previa text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-previa text-white font-bold py-4 rounded-xl shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            let unlockedSections = ['home'];
+            // Quiz data – 10 questions each for 5 sections (overview, risk, clinical, management, complications)
+            const quizzes = {
+                overview: {
+                    title: "Quiz 1: Overview & Types (10 items)",
+                    next: "risk",
+                    questions: [
+                        { q: "Placenta previa is defined as:", options: ["Premature separation of normally implanted placenta", "Implantation of placenta in the lower uterine segment near or over the cervical os", "Placenta that does not develop", "Placenta attached to uterine fundus"], ans: 1 },
+                        { q: "Which type of placenta previa completely covers the internal cervical os?", options: ["Marginal", "Partial", "Complete", "Low‑lying"], ans: 2 },
+                        { q: "The gold standard imaging modality for diagnosing placenta previa is:", options: ["Transabdominal ultrasound", "Transvaginal ultrasound", "MRI", "X‑ray"], ans: 1 },
+                        { q: "A placenta that is within 2 cm of the internal os but does not cover it is called:", options: ["Complete previa", "Marginal or low‑lying", "Partial previa", "Placenta accreta"], ans: 1 },
+                        { q: "The incidence of placenta previa is approximately:", options: ["5% of pregnancies", "0.5% of pregnancies", "10% of pregnancies", "15% of pregnancies"], ans: 1 },
+                        { q: "Which of the following is the hallmark clinical sign of placenta previa?", options: ["Painful dark red bleeding", "Painless bright red bleeding", "Cramping with spotting", "Green discharge"], ans: 1 },
+                        { q: "Placenta previa typically presents after which gestational age?", options: ["12 weeks", "20 weeks", "28 weeks", "36 weeks"], ans: 2 },
+                        { q: "Which type of placenta previa almost always requires cesarean delivery?", options: ["Marginal", "Partial", "Complete", "Low‑lying"], ans: 2 },
+                        { q: "Placenta previa is associated with which fetal presentation?", options: ["Cephalic", "Breech or transverse lie", "Face", "Compound"], ans: 1 },
+                        { q: "The distance from the placental edge to the internal os that is considered safe for attempted vaginal delivery is:", options: [">0 cm", ">2 cm", ">4 cm", ">1 cm"], ans: 1 }
+                    ]
+                },
+                risk: {
+                    title: "Quiz 2: Risk Factors & Pathophysiology (10 items)",
+                    next: "clinical",
+                    questions: [
+                        { q: "Which of the following is a risk factor for placenta previa?", options: ["Primiparity", "Age <20 years", "Previous cesarean section", "Low BMI"], ans: 2 },
+                        { q: "A woman with two prior cesarean sections is at risk for:", options: ["Placenta previa alone", "Placenta accreta spectrum", "Uterine rupture only", "Postpartum depression"], ans: 1 },
+                        { q: "Smoking during pregnancy increases the risk of placenta previa due to:", options: ["Uterine hypertonus", "Chronic hypoxia leading to placental enlargement", "Fetal macrosomia", "Premature rupture of membranes"], ans: 1 },
+                        { q: "The recurrence risk of placenta previa after one prior episode is approximately:", options: ["0.5%", "2–5%", "10–15%", "25%"], ans: 1 },
+                        { q: "Which of the following mechanisms explains bleeding in placenta previa?", options: ["Placental abruption", "Lower uterine segment thinning and placental separation", "Uterine hyperstimulation", "Fetal movement"], ans: 1 },
+                        { q: "Advanced maternal age (>35 years) increases the risk of placenta previa approximately:", options: ["2‑fold", "10‑fold", "No increase", "0.5‑fold"], ans: 0 },
+                        { q: "A woman with placenta previa who has had prior uterine curettage (D&C) is at increased risk for:", options: ["Preterm labor", "Placenta accreta", "Gestational diabetes", "Pyelonephritis"], ans: 1 },
+                        { q: "Which lifestyle factor is strongly associated with placenta previa?", options: ["Exercise", "Cocaine use", "High calcium intake", "Prenatal vitamins"], ans: 1 },
+                        { q: "Multiparity (≥5 births) increases the risk of placenta previa because:", options: ["Uterine scarring and vascular changes", "Increased placental size", "Hormonal imbalance", "Fetal macrosomia"], ans: 0 },
+                        { q: "The risk of placenta previa in a woman with a prior cesarean section is:", options: ["Lower than general population", "Higher than general population", "No different", "Only if multiple gestation"], ans: 1 }
+                    ]
+                },
+                clinical: {
+                    title: "Quiz 3: Clinical Manifestations & Diagnosis (10 items)",
+                    next: "management",
+                    questions: [
+                        { q: "A patient at 32 weeks presents with painless, bright red vaginal bleeding. The nurse should first:", options: ["Perform a digital vaginal exam", "Assess vital signs and fetal heart rate, prepare for ultrasound", "Administer tocolytics", "Send patient home"], ans: 1 },
+                        { q: "Which diagnostic procedure is CONTRAINDICATED in suspected placenta previa?", options: ["Transvaginal ultrasound", "Speculum exam", "Digital vaginal examination", "Abdominal ultrasound"], ans: 2 },
+                        { q: "The uterus in a patient with placenta previa is typically:", options: ["Tender and rigid", "Soft and non‑tender", "Hypertonic", "Irritable"], ans: 1 },
+                        { q: "Which finding on ultrasound confirms placenta previa?", options: ["Placenta covering the internal os", "Retroplacental clot", "Placental lakes", "Cervical shortening"], ans: 0 },
+                        { q: "A patient with known placenta previa calls the clinic with spotting. The nurse should advise:", options: ["Continue normal activities", "Go to the hospital for evaluation", "Wait and see if it stops", "Schedule an appointment next week"], ans: 1 },
+                        { q: "The initial bleeding episode in placenta previa is often:", options: ["Profuse and life‑threatening", "Self‑limited and mild", "Associated with abdominal pain", "Greenish discharge"], ans: 1 },
+                        { q: "Fetal malpresentation is common in placenta previa because:", options: ["Placenta occupies lower segment, preventing engagement", "Polyhydramnios", "Fetal anomalies", "Prematurity"], ans: 0 },
+                        { q: "Which of the following differentiates placenta previa from abruptio placentae?", options: ["Painless bleeding vs painful bleeding", "Dark red bleeding vs bright red", "Both are painful", "No difference"], ans: 0 },
+                        { q: "A speculum examination in a stable patient with suspected previa may be done to:", options: ["Rule out cervical causes of bleeding", "Confirm placenta previa", "Perform Pap smear", "Membrane sweep"], ans: 0 },
+                        { q: "The fetal heart rate in placenta previa is usually:", options: ["Bradycardic", "Normal unless maternal hemorrhage causes fetal distress", "Tachycardic with every bleed", "Irregular"], ans: 1 }
+                    ]
+                },
+                management: {
+                    title: "Quiz 4: Medical & Nursing Management (10 items)",
+                    next: "complications",
+                    questions: [
+                        { q: "For a stable patient with placenta previa at 32 weeks, the recommended management is:", options: ["Immediate cesarean delivery", "Expectant management with hospitalization or strict home bed rest", "Induction of labor", "Vaginal delivery"], ans: 1 },
+                        { q: "Corticosteroids are administered to patients with placenta previa before 34 weeks to:", options: ["Prevent bleeding", "Accelerate fetal lung maturity", "Stop contractions", "Reduce placental separation"], ans: 1 },
+                        { q: "Which of the following is a nursing priority for a patient with active bleeding from placenta previa?", options: ["Prepare for vaginal delivery", "Administer oxytocin", "Establish IV access with large‑bore catheter, type and crossmatch", "Insert Foley catheter first"], ans: 2 },
+                        { q: "The patient with placenta previa should be positioned:", options: ["Supine flat", "Left lateral recumbent", "Trendelenburg", "Prone"], ans: 1 },
+                        { q: "Pelvic rest for placenta previa includes all EXCEPT:", options: ["No vaginal intercourse", "No douching", "No heavy lifting", "No walking or mobility"], ans: 3 },
+                        { q: "If a patient with complete placenta previa has massive bleeding at 36 weeks, the appropriate delivery method is:", options: ["Cesarean section", "Vacuum extraction", "Induction of labor", "Forceps delivery"], ans: 0 },
+                        { q: "The nurse should monitor a patient with placenta previa for signs of:", options: ["Preeclampsia", "Hypovolemic shock", "Gestational diabetes", "Polyhydramnios"], ans: 1 },
+                        { q: "A patient with placenta previa on expectant management should be instructed to report:", options: ["Any vaginal bleeding, contractions, or decreased fetal movement", "Mild pedal edema", "Braxton Hicks contractions", "Heartburn"], ans: 0 },
+                        { q: "Which blood product should be immediately available for a patient with known placenta previa undergoing delivery?", options: ["Platelets", "Cryoprecipitate", "Crossmatched packed red blood cells", "Albumin"], ans: 2 },
+                        { q: "After cesarean delivery for placenta previa, the nurse should monitor closely for:", options: ["Postpartum hemorrhage due to lower uterine segment atony", "Pulmonary embolism", "Mastitis", "Endometritis only"], ans: 0 }
+                    ]
+                },
+                complications: {
+                    title: "Quiz 5: Complications & Patient Education (10 items)",
+                    next: "mnemonics",
+                    questions: [
+                        { q: "The most common maternal complication of placenta previa is:", options: ["Infection", "Hemorrhage", "Thrombosis", "Renal failure"], ans: 1 },
+                        { q: "Placenta accreta is more common in women with:", options: ["First pregnancy", "Prior cesarean section and placenta previa", "Young age", "Low BMI"], ans: 1 },
+                        { q: "Fetal complication directly related to placenta previa includes:", options: ["Neonatal sepsis", "Prematurity due to indicated delivery", "Congenital anomalies", "Rh incompatibility"], ans: 1 },
+                        { q: "A patient with placenta previa asks about future pregnancies. The nurse should advise:", options: ["No risk of recurrence", "Increased risk of recurrence and placenta accreta", "Always need hysterectomy", "Safe for vaginal delivery"], ans: 1 },
+                        { q: "Which instruction is appropriate for a patient on home bed rest for placenta previa?", options: ["Avoid sexual intercourse, heavy lifting, and report any bleeding", "Perform daily transvaginal ultrasound", "Take aspirin daily", "Increase physical activity"], ans: 0 },
+                        { q: "A postpartum patient with placenta previa is at risk for postpartum hemorrhage because:", options: ["Placental site is in lower uterine segment which contracts poorly", "Uterine atony is universal", "Coagulopathy", "Retained placenta"], ans: 0 },
+                        { q: "A woman with placenta previa should be educated about signs of preterm labor, which include:", options: ["Low back pain, pelvic pressure, regular contractions", "Increased fetal movement", "Heartburn", "Constipation"], ans: 0 },
+                        { q: "Which of the following can reduce the risk of neonatal respiratory distress syndrome in a planned preterm cesarean for previa?", options: ["Antenatal corticosteroids", "Delayed cord clamping", "Maternal oxygen", "Antibiotics"], ans: 0 },
+                        { q: "A patient with placenta previa who needs blood transfusion should be monitored for:", options: ["Transfusion reaction, fluid overload, and iron overload", "Hyperglycemia", "Hypothermia only", "Renal failure"], ans: 0 },
+                        { q: "The nurse should encourage a patient with placenta previa to avoid:", options: ["Frequent fetal kick counts", "Drinking water", "Straining during bowel movements (use stool softeners)", "Prenatal vitamins"], ans: 2 }
+                    ]
+                }
+            };
+            
+            // Build final 50‑item exam (10 from each of 5 sections)
+            let finalQuestions = [];
+            for(let sec of ['overview','risk','clinical','management','complications']) {
+                finalQuestions = finalQuestions.concat(quizzes[sec].questions.slice(0,10));
+            }
+            while(finalQuestions.length < 50) finalQuestions.push({ q: "What is the most important nursing intervention for a patient with suspected placenta previa?", options: ["Administer oxytocin", "Perform digital vaginal exam", "Assess bleeding and avoid vaginal exam", "Prepare for immediate induction"], ans: 2 });
+            quizzes['final_quiz'] = { title: "Final 50‑Item Exam: Placenta Previa", next: null, questions: finalQuestions.slice(0,50) };
+            
+            // Global functions
+            window.unlockedSections = unlockedSections;
+            window.quizzes = quizzes;
+            
+            window.unlockFirstSection = function() {
+                if(!unlockedSections.includes('overview')) {
+                    unlockedSections.push('overview');
+                    updateSidebarUI();
+                }
+                showSection('overview');
+            };
+            
+            window.showSection = function(id) {
+                if(!unlockedSections.includes(id) && id !== 'home') {
+                    alert("Complete the previous section quiz (≥75%) to unlock this content.");
+                    return;
+                }
+                document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+                const target = document.getElementById(id);
+                if(target) target.classList.remove('hidden');
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                const activeBtn = document.getElementById('btn-'+id);
+                if(activeBtn) activeBtn.classList.add('active');
+                if(window.innerWidth < 768) document.getElementById('sidebar')?.classList.add('hidden');
+                document.querySelector('main').scrollTop = 0;
+            };
+            
+            function updateSidebarUI() {
+                const all = ['home','overview','risk','clinical','management','complications','mnemonics','final_quiz_sec'];
+                all.forEach(sec => {
+                    const btn = document.getElementById('btn-'+sec);
+                    if(!btn) return;
+                    const lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                    if(unlockedSections.includes(sec) || sec === 'home') {
+                        btn.classList.remove('locked-section');
+                        if(lockIcon) lockIcon.classList.add('hidden');
+                        if(mainIcon) mainIcon.classList.remove('hidden');
+                    } else {
+                        btn.classList.add('locked-section');
+                        if(lockIcon) lockIcon.classList.remove('hidden');
+                        if(mainIcon) mainIcon.classList.add('hidden');
+                    }
+                });
+            }
+            
+            let currentQuiz = null;
+            window.openQuiz = function(sectionId) {
+                currentQuiz = sectionId;
+                const qd = quizzes[sectionId];
+                if(!qd) return;
+                document.getElementById('quiz-title').innerText = qd.title;
+                const container = document.getElementById('quiz-questions-container');
+                container.innerHTML = '';
+                qd.questions.forEach((q, idx) => {
+                    let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                    q.options.forEach((opt, oi) => {
+                        html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-previa"><span>${opt}</span></label>`;
+                    });
+                    html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`;
+                    container.innerHTML += html;
+                });
+                document.getElementById('quiz-submit-btn').classList.remove('hidden');
+                document.getElementById('quiz-result-container').classList.add('hidden');
+                document.getElementById('quiz-modal').classList.remove('hidden');
+            };
+            
+            window.closeQuiz = function() { document.getElementById('quiz-modal').classList.add('hidden'); };
+            
+            window.submitQuiz = function() {
+                const qd = quizzes[currentQuiz];
+                if(!qd) return;
+                let score = 0;
+                for(let i = 0; i < qd.questions.length; i++) {
+                    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                    const isCorrect = selected && parseInt(selected.value) === qd.questions[i].ans;
+                    if(isCorrect) score++;
+                    const fbDiv = document.querySelector(`.feedback-${i}`);
+                    if(fbDiv) {
+                        fbDiv.classList.remove('hidden');
+                        const correctAns = qd.questions[i].options[qd.questions[i].ans];
+                        if(isCorrect) {
+                            fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-regular fa-circle-check"></i> Correct!</span>`;
+                            fbDiv.parentElement?.classList.add('quiz-feedback-correct');
+                            fbDiv.parentElement?.classList.remove('quiz-feedback-wrong');
+                        } else {
+                            const selectedText = selected ? qd.questions[i].options[parseInt(selected.value)] : "No answer";
+                            fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-regular fa-circle-xmark"></i> Incorrect. Correct: ${correctAns}. Your answer: ${selectedText}</span>`;
+                            fbDiv.parentElement?.classList.add('quiz-feedback-wrong');
+                            fbDiv.parentElement?.classList.remove('quiz-feedback-correct');
+                        }
+                    }
+                }
+                const percent = (score / qd.questions.length) * 100;
+                const resultDiv = document.getElementById('quiz-result-container');
+                const btn = document.getElementById('quiz-submit-btn');
+                btn.classList.add('hidden');
+                resultDiv.classList.remove('hidden');
+                if(percent >= 75) {
+                    if(currentQuiz === 'final_quiz') {
+                        resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center">🏆</div><h3 class="text-2xl font-black text-center">Mastery Achieved!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="text-center text-green-700">You have mastered Placenta Previa based on Adele Pillitteri.</p><button onclick="closeQuiz()" class="mt-4 w-full bg-previa text-white py-2 rounded-lg">Close</button>`;
+                        return;
+                    }
+                    if(qd.next && !unlockedSections.includes(qd.next)) {
+                        unlockedSections.push(qd.next);
+                        if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec');
+                        updateSidebarUI();
+                    }
+                    resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%). Need 75%.</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+                }
+            };
+            
+            window.toggleRecallMode = function() {
+                const active = !document.body.classList.contains('recall-mode');
+                const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+                if(active) {
+                    document.body.classList.add('recall-mode');
+                    toggle.classList.add('bg-previa');
+                    knob.classList.add('translate-x-6');
+                } else {
+                    document.body.classList.remove('recall-mode');
+                    toggle.classList.remove('bg-previa');
+                    knob.classList.remove('translate-x-6');
+                }
+            };
+            
+            window.toggleMobileMenu = function() {
+                const s = document.getElementById('sidebar');
+                if(s.classList.contains('hidden')) s.classList.remove('hidden');
+                else s.classList.add('hidden');
+            };
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                updateSidebarUI();
+                document.querySelectorAll('.reveal-text').forEach(el => {
+                    el.addEventListener('click', function() {
+                        if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed');
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
